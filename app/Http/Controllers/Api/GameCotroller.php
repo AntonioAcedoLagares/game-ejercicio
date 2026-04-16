@@ -10,7 +10,7 @@ class GameCotroller extends Controller
 {
     public function index()
     {
-        return response()->json(Game::with('empresa')->get(), 200);
+        return response()->json(Game::with(['empresa','plataforms'])->get(), 200);
     }
 
     public function store(Request $request)
@@ -30,7 +30,7 @@ class GameCotroller extends Controller
         if (!$game) {
             return response()->json(['message' => 'Game no encontrado'], 404);
         }
-        return response()->json($game, 200);
+        return response()->json($game->load(["empresa","plataforms"]), 200);
     }
 
     public function update(Request $request, $id)
@@ -72,5 +72,18 @@ class GameCotroller extends Controller
         $game->save();
         return response()->json(['message' => 'Autor asignado correctamente',
             'Game' => $game->load('empresa')], 200);
+    }
+
+    public function asignarPlataforma(Request $request, $id){
+        $game = Game::find($id);
+        if (!$game) return response()->json(['message' => 'Game no encontrado'], 404);
+        $request->validate([
+            'plataforms' => 'required|array',
+            'plataforms.*' => 'exists:plataforms,id'
+        ]);
+
+        $game->plataforms()->sync($request->plataforms);
+        return response()->json(['message' => 'Plataformas asignadas correctamente',
+            'Game' => $game->load('plataforms')]);
     }
 }

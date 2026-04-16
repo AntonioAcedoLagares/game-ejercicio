@@ -9,5 +9,6 @@ class Empresa extends Model
     protected $fillable = ['nombre','nacionalidad'];
     public function games(){
         return $this->hasMany(Game::class);
+
     }
 }
