@@ -5,7 +5,9 @@ use App\Http\Controllers\Api\PlataformController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/games', [GameCotroller::class, 'index']);
+Route::get('/games/recientes', [GameCotroller::class, 'recientes']);
 Route::get('/games/{id}', [GameCotroller::class, 'show']);
 Route::post('/games', [GameCotroller::class, 'store']);
 Route::put('/games/{id}', [GameCotroller::class, 'update']);

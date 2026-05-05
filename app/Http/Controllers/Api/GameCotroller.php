@@ -8,9 +8,28 @@ use Illuminate\Http\Request;
 
 class GameCotroller extends Controller
 {
-    public function index()
+    public function index(Request $request )
     {
-        return response()->json(Game::with(['empresa','plataforms'])->get(), 200);
+        $query = Game::with(['empresa','plataforms']);
+
+        If(request()->filled('titulo')){
+            $query->where('titulo','like','%'.request('titulo').'%');
+        }
+        if($request->filled('min_precio')){
+            $query->where('precio','>=',request('min_precio'));
+        }
+        if($request->filled('camps')){
+            $camps = explode(',',$request->camps);
+            $query->select($camps);
+        }
+        if($request->filled('empresa_id')){
+            $query->where('empresa_id',$request->empresa_id);
+
+        }
+        $sortField = $request->get('ordena_por','id');
+        $sortOrder = $request->get('orden','asc');
+        $query->orderBy($sortField,$sortOrder);
+        return response()->json($query->get(),200);
     }
 
     public function store(Request $request)
@@ -85,5 +104,9 @@ class GameCotroller extends Controller
         $game->plataforms()->sync($request->plataforms);
         return response()->json(['message' => 'Plataformas asignadas correctamente',
             'Game' => $game->load('plataforms')]);
+    }
+    public function recientes(){
+        $game = Game::orderBy('fecha_lanzamiento','desc')->take(5)->get();
+        return response()->json($game);
     }
 }
