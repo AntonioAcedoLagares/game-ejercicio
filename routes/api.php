@@ -1,4 +1,6 @@
 <?php
+
+use App\Http\Controllers\Api\EspecieController;
 use App\Http\Controllers\Api\GameCotroller;
 use App\Http\Controllers\Api\EmpresaController;
 use App\Http\Controllers\Api\PlataformController;
@@ -26,5 +28,9 @@ Route::get('/plataformas/{id}',[PlataformController::class, 'show']);
 Route::post('/plataformas',[PlataformController::class, 'store']);
 Route::delete('/plataformas/{id}',[PlataformController::class, 'destroy']);
 
-
+Route::get('/personajes',[EspecieController::class, 'index']);
+Route::get('/personajes/{id}',[EspecieController::class, 'show']);
+Route::post('/personajes',[EspecieController::class, 'store']);
+Route::put('/personajes/{id}',[EspecieController::class, 'update']);
+Route::delete('/personajes/{id}',[EspecieController::class, 'destroy']);
 
